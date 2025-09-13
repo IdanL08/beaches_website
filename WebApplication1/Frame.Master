@@ -1,0 +1,96 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Frame.Master.cs" Inherits="WebApplication1.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>חופי הים</title>
+    <link href="StyleSheet2.css" rel="stylesheet" />
+    <script src="JavaScript1.js"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body dir ="rtl" >
+    <label id="top"></label>
+     <label class="header">זיהום חופי הים</label>
+
+    <div class="uplink">
+     
+    <label > שלום <% =Session["userName"]%></label>
+     
+        &nbsp;
+         <div class="dropdown">
+
+    
+    <button>נושאים</button>   
+    <div class="content">
+
+        <a href="BeachPolution.aspx">זיהום חופי הים</a>
+        
+        <a href="BeachCleaning.aspx">ניקוי חופי הים</a>
+        
+        <a href="ShortTermEffects.aspx">השפעות הזיהום לטווח הקצר</a>
+        
+        <a href="LongTermEffects.aspx">השפעות הזיהום לטווח הארוך</a>
+        
+        <a href="IsraeliBeaches.aspx">חופי הים בישראל</a>
+
+    </div>
+
+</div>
+   &nbsp; 
+    
+    <%if (Session["userName"] == "אורח"){ %>
+      <div class="dropdown">
+
+    
+           <button>כניסה</button>   
+           <div class="content">
+       
+               
+            <a href="Form.aspx">טופס הרשמה</a>
+            
+            <a href="Login.aspx">התחברות</a>
+            
+            <a href="AdminLogin.aspx">התחברות מנהל</a>
+        
+       
+           </div>
+       
+       </div>
+            
+
+        <%} 
+      else{ %>
+            
+            
+            <button onclick="document.location='Logout.aspx'">התנתקות</button>
+
+        <%} %>
+        &nbsp;
+    <%if (Session["isAdmin"] == "is"){ %> 
+           
+           <button onclick="document.location='AdminHomePage.aspx'">עמוד הבית למנהל</button>
+            &nbsp;
+    <%} %>
+     
+           
+    
+    <button onclick="document.location='HomePage.aspx'">עמוד הבית</button>
+
+    </div>
+    <div>
+     <br /> <br /> <br /> <br /> <br /> 
+
+         <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+         </asp:ContentPlaceHolder>
+    </div>
+    <br />
+    <div class="downlink">
+        <label>מונה מבקרים:</label>
+        <%Response.Write(Application["counter"]); %>&nbsp;
+    <a href="https://he.wikipedia.org/wiki/%D7%97%D7%95%D7%A3" target="_blank">ויקיפדיה-חוף</a> &nbsp;
+    <a href="#top">בחזרה לתחילת העמוד</a>
+    </div>
+</body>
+</html>
